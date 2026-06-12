@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Super Hacker 9000</title>
+  <style>
+    body {
+      background: black;
+      color: lime;
+      font-family: monospace;
+      text-align: center;
+      padding-top: 50px;
+    }
+
+    .bar {
+      width: 300px;
+      height: 30px;
+      border: 2px solid lime;
+      margin: 20px auto;
+    }
+
+    .fill {
+      height: 100%;
+      width: 0%;
+      background: lime;
+      transition: width 0.3s;
+    }
+  </style>
+</head>
+<body>
+
+<h1>SUPER HACKER 9000</h1>
+
+<input id="user" placeholder="Enter username">
+<button onclick="hack()">HACK</button>
+
+<div class="bar">
+  <div class="fill" id="fill"></div>
+</div>
+
+<p id="status"></p>
+
+<script>
+function hack() {
+  const user = document.getElementById("user").value || "Unknown User";
+  const fill = document.getElementById("fill");
+  const status = document.getElementById("status");
+
+  let progress = 0;
+
+  const interval = setInterval(() => {
+    progress += Math.floor(Math.random() * 15) + 5;
+
+    if (progress > 100) progress = 100;
+
+    fill.style.width = progress + "%";
+    status.innerText = `Hacking ${user}... ${progress}%`;
+
+    if (progress >= 100) {
+      clearInterval(interval);
+
+      status.innerHTML =
+        `✅ HACK COMPLETE<br><br>
+         Password found: password123<br><br>
+         (This website is a joke 😎)`;
+    }
+  }, 300);
+}
+</script>
+
+</body>
+</html>
